@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Truck Receipt Maker | Professional Freight & Hauling Receipts</title>
+  <meta name="description" content="Generate professional trucking receipts instantly. Perfect for owner-operators, freight brokers, and logistics companies. Free truck receipt maker with download and print.">
+  <meta name="keywords" content="truck receipt, receipt maker, freight receipt, hauling invoice, trucking bill, load receipt">
+  <meta name="author" content="Receipt Generator Pro">
+  <link rel="canonical" href="https://receiptgeneratorpro.com/">
+  <!-- SEO friendly - semantic HTML, structured data ready -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e9ecef 0%, #d4d9e2 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1a2c3e;
+    }
+
+    /* main container */
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header branding with developer credit */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .brand-header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0b3b3f, #1e6f5c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .brand-header p {
+      color: #2c5a5a;
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+    
+    /* Developer credit line in header - do-follow backlink */
+    .header-dev-credit {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: #eef2f3;
+      display: inline-block;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+      color: #1f4e46;
+    }
+    .header-dev-credit a {
+      color: #1e6f5c;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    .header-dev-credit a:hover {
+      text-decoration: underline;
+      color: #0b3b3f;
+    }
+
+    /* two column layout */
+    .receipt-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    /* form card */
+    .form-card {
+      flex: 1.2;
+      min-width: 300px;
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      padding: 1.8rem;
+      transition: all 0.2s;
+      backdrop-filter: blur(0px);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    /* receipt preview card */
+    .preview-card {
+      flex: 1;
+      min-width: 380px;
+      background: #fefaf5;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      padding: 1.8rem;
+      border: 1px solid #fff5e6;
+    }
+
+    .form-title, .preview-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-left: 6px solid #1e6f5c;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      color: #1f3e3c;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      color: #2c5a5a;
+      letter-spacing: 0.3px;
+    }
+
+    .input-group input, .input-group textarea {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #dfe6e9;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      background: white;
+      font-family: inherit;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: #1e6f5c;
+      box-shadow: 0 0 0 3px rgba(30,111,92,0.2);
+    }
+
+    .row-2col {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .row-2col .input-group {
+      flex: 1;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+
+    .btn-primary {
+      background: #1e6f5c;
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #0f5545;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #2c3e50;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #1e2f3a;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #1e6f5c;
+      color: #1e6f5c;
+    }
+    .btn-outline:hover {
+      background: #e0f2ef;
+    }
+
+    /* receipt design */
+    .receipt-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: 0.1s;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .receipt-header h2 {
+      font-size: 1.6rem;
+      color: #1e6f5c;
+      letter-spacing: 1px;
+    }
+    .receipt-header .receipt-id {
+      font-family: monospace;
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+      font-size: 0.9rem;
+      border-bottom: 1px dotted #eee;
+      padding-bottom: 0.4rem;
+    }
+    .detail-label {
+      font-weight: 700;
+      color: #2d6a5e;
+    }
+    .detail-value {
+      font-weight: 500;
+      color: #1e2a2e;
+      text-align: right;
+      word-break: break-word;
+      max-width: 60%;
+    }
+
+    .items-table {
+      width: 100%;
+      margin: 1rem 0;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .items-table th, .items-table td {
+      text-align: left;
+      padding: 8px 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .items-table th {
+      color: #0f4c46;
+      font-weight: 800;
+    }
+    .total-section {
+      margin-top: 1rem;
+      text-align: right;
+      border-top: 2px solid #cbd5e1;
+      padding-top: 0.8rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+    .footer-note {
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #6c757d;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 0.8rem;
+    }
+
+    /* No separate footer developer credit needed - moved to header */
+    .developer-footer-hidden {
+      display: none;
+    }
+    
+    /* Additional subtle brand in receipt optional but keep clean */
+    @media (max-width: 780px) {
+      body {
+        padding: 1rem;
+      }
+      .preview-card, .form-card {
+        min-width: 280px;
+      }
+      .detail-value {
+        max-width: 55%;
+      }
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <!-- HEADER SECTION WITH DO-FOLLOW BACKLINK (as requested) -->
+  <div class="brand-header">
+    <h1>🚛 Truck Receipt Maker</h1>
+    <p>Professional Freight & Hauling Receipts — Instant, Accurate, Downloadable</p>
+    <!-- Developer credit line inside header - do-follow backlink to Receipt Generator Pro -->
+    <div class="header-dev-credit">
+      Developed by 
+      <a href="https://receiptgeneratorpro.com/" target="_blank" rel="dofollow noopener noreferrer">Receipt Generator Pro</a> 
+      — Professional receipt solutions for trucking & logistics.
+    </div>
+  </div>
+
+  <div class="receipt-panel">
+    <!-- LEFT: Form -->
+    <div class="form-card">
+      <div class="form-title">📋 Load & Billing Details</div>
+      <div class="input-group">
+        <label>Receipt # (Auto or custom)</label>
+        <input type="text" id="receiptNumber" placeholder="e.g., TRK-2401-001" value="TRK-3847">
+      </div>
+      <div class="row-2col">
+        <div class="input-group">
+          <label>📅 Date</label>
+          <input type="date" id="receiptDate" value="">
+        </div>
+        <div class="input-group">
+          <label>🚛 Truck Plate / Unit #</label>
+          <input type="text" id="truckUnit" placeholder="e.g., CA 82X 1234" value="T-8820 XL">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>👤 Shipper / Client Name</label>
+        <input type="text" id="shipperName" placeholder="Company or Person" value="Great West Logistics">
+      </div>
+      <div class="input-group">
+        <label>📍 Pickup Location</label>
+        <input type="text" id="pickupLocation" placeholder="City, State" value="Houston, TX">
+      </div>
+      <div class="input-group">
+        <label>📍 Delivery Location</label>
+        <input type="text" id="deliveryLocation" placeholder="City, State" value="Dallas, TX">
+      </div>
+      <div class="input-group">
+        <label>📦 Cargo Description</label>
+        <textarea id="cargoDesc" rows="2" placeholder="e.g., 12 pallets of electronics, 22,000 lbs">20,000 lbs - Industrial machinery parts</textarea>
+      </div>
+      <div class="row-2col">
+        <div class="input-group">
+          <label>💰 Rate / Amount ($)</label>
+          <input type="number" id="amount" value="1850.00" step="0.01">
+        </div>
+        <div class="input-group">
+          <label>🚚 Distance (miles)</label>
+          <input type="number" id="distance" value="345" step="1">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>📝 Additional Notes (optional)</label>
+        <input type="text" id="notes" placeholder="Lumper service, detention, etc." value="Detention 1hr included">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="generateReceiptBtn">⟳ Generate Receipt</button>
+        <button class="btn btn-secondary" id="downloadPdfBtn">📄 Download as PDF</button>
+        <button class="btn btn-outline" id="printReceiptBtn">🖨️ Print Receipt</button>
+      </div>
+      <p class="footer-note" style="margin-top:1.2rem; text-align:left; font-size:0.7rem;">* Fill any field & click generate — real-time preview.</p>
+    </div>
+
+    <!-- RIGHT: Dynamic receipt preview -->
+    <div class="preview-card">
+      <div class="preview-title">🧾 Receipt Preview</div>
+      <div id="receiptPreviewArea">
+        <div class="receipt-card" id="liveReceipt">
+          <!-- dynamic content injected -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No footer backlink here, only header credit as required. Hidden element for legacy but no extra display -->
+  <div style="display:none;" aria-hidden="true">Credits: Receipt Generator Pro</div>
+</div>
+
+<script>
+  // Helper: format currency
+  function formatMoney(value) {
+    let num = parseFloat(value);
+    if (isNaN(num)) num = 0;
+    return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Set default date to today in YYYY-MM-DD
+  function setDefaultDate() {
+    const dateInput = document.getElementById('receiptDate');
+    if (!dateInput.value) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+  }
+
+  // Generate random receipt number if user leaves empty
+  function ensureReceiptNumber() {
+    const receiptInput = document.getElementById('receiptNumber');
+    if (!receiptInput.value.trim()) {
+      const randomNum = Math.floor(Math.random() * 9000 + 1000);
+      receiptInput.value = `TRK-${randomNum}`;
+    }
+  }
+
+  // Core function to render truck receipt from current form values
+  function renderReceipt() {
+    // get all fields
+    let receiptNum = document.getElementById('receiptNumber').value.trim();
+    if (receiptNum === "") receiptNum = "TRK-" + Math.floor(Math.random() * 9999);
+    const dateRaw = document.getElementById('receiptDate').value;
+    let receiptDate = dateRaw ? new Date(dateRaw).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : "Not set";
+    const truckUnit = document.getElementById('truckUnit').value.trim() || "N/A";
+    const shipper = document.getElementById('shipperName').value.trim() || "Anonymous Client";
+    const pickup = document.getElementById('pickupLocation').value.trim() || "N/A";
+    const delivery = document.getElementById('deliveryLocation').value.trim() || "N/A";
+    const cargo = document.getElementById('cargoDesc').value.trim() || "General Freight";
+    let amountRaw = parseFloat(document.getElementById('amount').value);
+    if (isNaN(amountRaw)) amountRaw = 0;
+    const distanceRaw = parseInt(document.getElementById('distance').value);
+    const distance = isNaN(distanceRaw) ? 0 : distanceRaw;
+    const notes = document.getElementById('notes').value.trim() || "—";
+    
+    // optional: rate per mile calculation display
+    let ratePerMile = "";
+    if (distance > 0 && amountRaw > 0) {
+      let rpm = (amountRaw / distance).toFixed(2);
+      ratePerMile = `$${rpm} / mile`;
+    }
+    
+    const formattedAmount = formatMoney(amountRaw);
+    
+    // Build receipt HTML with professional layout
+    const receiptHTML = `
+      <div class="receipt-header">
+        <h2>🚛 TRUCKING RECEIPT</h2>
+        <div class="receipt-id"># ${escapeHtml(receiptNum)}</div>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Date Issued:</span>
+        <span class="detail-value">${escapeHtml(receiptDate)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Truck / Unit:</span>
+        <span class="detail-value">${escapeHtml(truckUnit)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Shipper / Client:</span>
+        <span class="detail-value">${escapeHtml(shipper)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Pickup Location:</span>
+        <span class="detail-value">${escapeHtml(pickup)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Delivery Location:</span>
+        <span class="detail-value">${escapeHtml(delivery)}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Cargo Description:</span>
+        <span class="detail-value">${escapeHtml(cargo)}</span>
+      </div>
+      <table class="items-table">
+        <thead>
+          <tr><th>Service</th><th>Qty / Miles</th><th>Rate</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Freight Haulage</td>
+            <td>${distance} miles</td>
+            <td>${ratePerMile || '—'}</td>
+            <td style="font-weight:700;">$${formattedAmount}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="total-section">
+        <span>TOTAL DUE:</span>
+        <span style="font-size:1.4rem; color:#1e6f5c;">$${formattedAmount}</span>
+      </div>
+      <div class="detail-row" style="margin-top:0.5rem;">
+        <span class="detail-label">Additional Notes:</span>
+        <span class="detail-value">${escapeHtml(notes)}</span>
+      </div>
+      <div class="footer-note">
+        This serves as proof of delivery & payment. Thank you for your business!<br>
+        Powered by Truck Receipt Maker — Valid receipt for accounting.
+      </div>
+    `;
+    
+    const receiptContainer = document.getElementById('liveReceipt');
+    if (receiptContainer) {
+      receiptContainer.innerHTML = receiptHTML;
+    }
+  }
+  
+  // simple XSS escape
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+  
+  // event binding to all inputs for realtime update
+  function bindRealtimeUpdates() {
+    const inputs = ['receiptNumber', 'receiptDate', 'truckUnit', 'shipperName', 'pickupLocation', 'deliveryLocation', 'cargoDesc', 'amount', 'distance', 'notes'];
+    inputs.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          ensureReceiptNumber();
+          renderReceipt();
+        });
+        el.addEventListener('change', () => {
+          renderReceipt();
+        });
+      }
+    });
+    // Special force on number fields
+    const amountEl = document.getElementById('amount');
+    if(amountEl) amountEl.addEventListener('change', renderReceipt);
+    const distanceEl = document.getElementById('distance');
+    if(distanceEl) distanceEl.addEventListener('change', renderReceipt);
+  }
+  
+  // Print function: print the live receipt preview content
+  function printReceipt() {
+    const receiptElement = document.getElementById('liveReceipt');
+    if (!receiptElement) return;
+    const originalTitle = document.title;
+    document.title = "Truck Receipt - Print";
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      alert("Please allow popups to print receipt.");
+      return;
+    }
+    const styles = document.querySelector('style').innerHTML;
+    const receiptHtmlContent = receiptElement.outerHTML;
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>Truck Receipt Print</title>
+      <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; padding: 2rem; background: white; }
+        .print-container { max-width: 800px; margin: 0 auto; }
+        ${styles}
+        .btn-group, .form-card, .preview-title, .btn, .brand-header .header-dev-credit, .brand-header p { display: none; }
+        .brand-header h1 { display: block; font-size: 1.6rem; margin-bottom: 0.5rem; background: none; color: #1e6f5c; -webkit-background-clip: unset; }
+        .preview-card { box-shadow: none; padding:0; background: white; min-width: auto; }
+        .receipt-card { box-shadow: none; border: 1px solid #ccc; }
+        .developer-footer-hidden, .header-dev-credit { display: none; }
+        .brand-header { margin-bottom: 1rem; background: none; padding: 0; }
+      </style>
+      </head>
+      <body>
+        <div class="print-container">
+          <div style="text-align:center; margin-bottom:1rem;"><h2>🚛 Truck Receipt</h2></div>
+          ${receiptHtmlContent}
+          <p style="text-align:center; margin-top:2rem; font-size:10px;">Generated by Truck Receipt Maker - receiptgeneratorpro.com</p>
+        </div>
+      </body>
+      </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+    document.title = originalTitle;
+  }
+  
+  // Download as PDF using browser print save as PDF (most reliable cross-browser)
+  function downloadAsPDF() {
+    const receiptElement = document.getElementById('liveReceipt');
+    if (!receiptElement) return;
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      alert("Please allow pop-ups to generate PDF.");
+      return;
+    }
+    const styles = document.querySelector('style').innerHTML;
+    const receiptHtml = receiptElement.outerHTML;
+    const dateStr = new Date().toISOString().slice(0,19).replace(/:/g, '-');
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>Truck_Receipt_${dateStr}</title>
+      <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; padding: 1.5rem; background: white; }
+        .pdf-wrapper { max-width: 800px; margin: 0 auto; }
+        ${styles}
+        .btn-group, .form-card, .preview-title, .btn, .brand-header .header-dev-credit { display: none; }
+        .brand-header h1 { font-size: 1.6rem; background: none; color: #1e6f5c; margin-bottom: 0.25rem; }
+        .preview-card { box-shadow: none; padding:0; background: white; }
+        .receipt-card { box-shadow: 0 1px 6px rgba(0,0,0,0.1); margin-top: 1rem; }
+        .brand-header { display: block; margin-bottom: 0.5rem; text-align:center; }
+        .brand-header p { display: none; }
+      </style>
+      </head>
+      <body>
+        <div class="pdf-wrapper">
+          <div class="brand-header" style="text-align:center;">
+            <h1>🚛 Truck Receipt Maker</h1>
+          </div>
+          ${receiptHtml}
+          <div style="margin-top: 2rem; text-align:center; font-size:10px; border-top:1px solid #ddd; padding-top:0.8rem;">
+            Developed by <a href="https://receiptgeneratorpro.com/" target="_blank" rel="dofollow">Receipt Generator Pro</a> — Professional receipt solutions for trucking & logistics.
+          </div>
+        </div>
+        <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 500); }<\/script>
+      </body>
+      </html>
+    `);
+    printWindow.document.close();
+  }
+  
+  // Additional initial generation + random number fallback
+  function init() {
+    setDefaultDate();
+    ensureReceiptNumber();
+    renderReceipt();
+    bindRealtimeUpdates();
+    // Buttons actions
+    const generateBtn = document.getElementById('generateReceiptBtn');
+    if (generateBtn) {
+      generateBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        ensureReceiptNumber();
+        renderReceipt();
+      });
+    }
+    const printBtn = document.getElementById('printReceiptBtn');
+    if (printBtn) printBtn.addEventListener('click', printReceipt);
+    const downloadBtn = document.getElementById('downloadPdfBtn');
+    if (downloadBtn) downloadBtn.addEventListener('click', downloadAsPDF);
+  }
+  
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
